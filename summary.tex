@@ -1,0 +1,194 @@
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}  % for nicer tables
+\usepackage{geometry}
+\usepackage{caption}
+\usepackage{float}
+
+\geometry{margin=1in}
+
+\title{Frequency Filters: Experimental Analysis}
+\author{Meihui Huang}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+The goal of this experiment is to map out the individual damping curves of two High-Pass and two Low-Pass filters, as well as a combination of both. 
+The damping of an electrical signal can be described as the ratio of output amplitude to input amplitude: 
+
+\[
+\text{Damping} = \frac{V_{\text{out}}}{V_{\text{in}}}
+\]
+
+\section{Theory and Questions}
+
+\subsection*{Question a}
+How do you measure the amplitude of an electrical signal, and how do you measure the frequency of an electrical signal, using only an oscilloscope?
+
+The amplitude of an electrical signal is measured on an oscilloscope by observing the peak-to-peak voltage ($V_\text{pp}$) of the waveform on the vertical axis. 
+The frequency is measured by noting the time period T of one complete cycle on the horizontal axis and calculating f = 1/T.
+
+
+\subsection*{Question b}
+What is a signal generator? Which signals can your generator produce, and what are the adjustable parameters?
+
+A signal generator is an electronic device that produces electrical waveforms. 
+It can generate signals such as sine, square, triangle, or arbitrary waveforms. 
+Adjustable parameters include frequency, amplitude, offset, and sometimes phase.
+
+\subsection*{Question c}
+Imagine routing a 100 Hz, 1 V peak-to-peak harmonic signal through a low-pass filter with a corner frequency of 1 kHz. What happens to the signal?
+
+It has little effect on the signal. The signal will pass with almost full amplitude.
+
+\subsection*{Question d}
+Imagine routing the same signal through a high-pass filter with a corner frequency of 1 kHz. What happens to the signal?
+
+It will strongly attenuate the signal. The output amplitude will be much smaller.
+
+\subsection*{Question e}
+What does corner frequency mean?
+
+The corner frequency (or cutoff frequency) of a filter is a boundary in a system's frequency response where the signal's power begins to be significantly reduced rather than passing through. 
+It's the point where the output signal's magnitude drops to $1/\sqrt(2)$ of its input value.
+
+\subsection*{Question f}
+Explain the term band-pass, using the diagram created in Task 6.
+
+A band-pass filter allows signals within a specific frequency range to pass while attenuating frequencies outside that range. 
+In Task 6, the diagram shows maximum transmission between 1 kHz (high-pass cutoff) and 3.3 kHz (low-pass cutoff), forming the band-pass region.
+
+\section{Experimental Setup}
+
+\subsection*{Task 1: Signal Generator and Oscilloscope}
+Set your signal generator to produce a harmonic oscillation with frequency 100 Hz and amplitude 1 V peak-to-peak. 
+Connect the output to Channel 1 of the oscilloscope. 
+Take a picture and draw the measurements of frequency and amplitude into the picture.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{1.jpg}
+    \caption{Signal Generator output on Oscilloscope}
+\end{figure}
+
+\subsection*{Task 2: Low-Pass Filter Measurement}
+Connect the signal generator to Channel 1 and the input of a low-pass filter using a T-piece. 
+Route the low-pass output to Channel 2 of the oscilloscope. Visualize both signals with the same amplitude amplification.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{2.jpg}
+    \caption{Low-Pass Filter setup and oscilloscope measurement}
+\end{figure}
+
+\subsection*{Task 3: Frequency Sweep for Low-Pass Filter}
+Measure the amplitudes at the following frequencies: 100 Hz, 250 Hz, 0.5 kHz, 1 kHz, 2 kHz. Fill in the table below:
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{cccc}
+    \toprule
+    Frequency [Hz] & $V_{\text{ch1}}$ [V] & $V_{\text{ch2}}$ [V] & $V_{\text{ch2}} / V_{\text{ch1}}$ \\
+    \midrule
+    100 & 1 & 0.992 & 0.992 \\
+    250 & 1 & 0.992 & 0.992 \\
+    500 & 1 & 0.968 & 0.968 \\
+    1000 & 0.984 & 0.712 & 0.724 \\
+    2000 & 0.992 & 0.256 & 0.258 \\
+    \bottomrule
+    \end{tabular}
+    \caption{Low-pass filter amplitude measurements}
+\end{table}
+
+\subsection*{Task 4: Frequency Sweep for High-Pass Filter}
+Repeat Task 3 for a high-pass filter. Include a similar table for measurements.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{cccc}
+    \toprule
+    Frequency [Hz] & $V_{\text{ch1}}$ [V] & $V_{\text{ch2}}$ [V] & $V_{\text{ch2}} / V_{\text{ch1}}$ \\
+    \midrule
+    100 & 0.992 & 0.032 & 0.032 \\
+    250 & 0.992 & 0.080 & 0.081 \\
+    500 & 0.992 & 0.248 & 0.250 \\
+    1000 & 0.984 & 0.704 & 0.715 \\
+    2000 & 0.984 & 0.960 & 0.976 \\
+    \bottomrule
+    \end{tabular}
+    \caption{Low-pass filter amplitude measurements}
+\end{table}
+
+\subsection*{Task 5: Plot of Frequency Response}
+Plot both low-pass and high-pass measurements in one graph, with frequency on the x-axis (log scale) and $V_{\text{ch2}}/V_{\text{ch1}}$ on the y-axis.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{filter_response.png}
+    \caption{Frequency response of Low-Pass and High-Pass filters}
+\end{figure}
+
+\subsection*{Task 6: Band-Pass Measurement}
+Route your signal through a high-pass filter (corner $f=1$ kHz) first, then through a low-pass filter (corner $f=3$ kHz). 
+Sweep the signal from 100 Hz to 5 kHz, and record $V_{\text{ch2}}/V_{\text{ch1}}$ in the table. Plot the resulting band-pass response.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{cccc}
+    \toprule
+    Frequency [Hz] & $V_{\text{ch1}}$ [V] & $V_{\text{ch2}}$ [V] & $V_{\text{ch2}} / V_{\text{ch1}}$ \\
+    \midrule
+    100 & 1 & 0.032 & 0.032 \\
+    250 & 0.992 & 0.080 & 0.081 \\
+    500 & 0.984 & 0.248 & 0.252 \\
+    1000 & 0.984 & 0.696 & 0.707 \\
+    2000 & 0.984 & 0.904 & 0.919 \\
+    3000 & 0.984 & 0.776 & 0.789 \\
+    4000 & 0.984 & 0.576 & 0.585 \\
+    5000 & 0.984 & 0.416 & 0.423 \\
+    \bottomrule
+    \end{tabular}
+    \caption{Band-pass filter measurements}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{band_pass_response.png} % replace with actual plot
+    \caption{Band-pass filter frequency response}
+\end{figure}
+
+\section{Discussion}
+
+The experimental results show the expected behavior of low-pass, high-pass, and band-pass filters. 
+For the low-pass filters, the amplitude of signals below the corner frequency remained nearly unchanged, while higher-frequency signals were increasingly attenuated, consistent with theoretical predictions. 
+Conversely, the high-pass filters strongly attenuated signals below the corner frequency while allowing higher-frequency signals to pass.  
+
+The combined high-pass and low-pass setup produced a clear band-pass behavior, allowing only signals within a specific frequency range to pass while attenuating signals outside this range.  
+
+Small deviations from the ideal behavior could be attributed to measurement inaccuracies, parasitic capacitances and resistances in the circuits, or the limited resolution of the oscilloscope. 
+Overall, the experiment confirms the fundamental properties of frequency filters and demonstrates how amplitude ratios can be used to quantify filter performance.
+
+\vspace{0.5cm}
+
+\section{Conclusion}
+
+This experiment successfully mapped the frequency response of low-pass, high-pass, and band-pass filters. Key observations include:
+
+\begin{itemize}
+    \item Low-pass filters allow low-frequency signals to pass with minimal attenuation and attenuate high-frequency signals.
+    \item High-pass filters attenuate low-frequency signals while passing high-frequency signals.
+    \item The corner frequency defines the boundary between passband and stopband, as evidenced by the measured amplitude ratios.
+    \item Combining high-pass and low-pass filters produces a band-pass filter with a well-defined passband.
+\end{itemize}
+
+The results demonstrate that the damping ratio \(V_{\text{out}} / V_{\text{in}}\) is an effective measure for characterizing filter behavior. 
+These findings are consistent with theoretical expectations and provide a solid foundation for further exploration of signal processing and filter design.
+
+\end{document}
